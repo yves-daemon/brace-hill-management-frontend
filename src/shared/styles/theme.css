@@ -1,0 +1,98 @@
+/* Change the platform palette here. Components use semantic classes and tokens. */
+:root {
+    color-scheme: light;
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #1e40af;
+    --color-primary-deep: #17346d;
+    --color-primary-soft: #eaf2ff;
+    --color-primary-light: #b8d4ff;
+    --color-white: #ffffff;
+    --color-on-primary: var(--color-white);
+    --color-on-danger: var(--color-white);
+    --color-background: var(--color-white);
+    --color-section: #e8f1ff;
+    --color-surface: var(--color-white);
+    --color-text: #243550;
+    --color-heading: #14254a;
+    --color-muted: #53647d;
+    --color-border: #e1e6ed;
+    --color-success: #267453;
+    --color-success-soft: #edf7ee;
+    --color-warning: #a27725;
+    --color-warning-soft: #fbf4e5;
+    --color-info: #24599a;
+    --color-info-soft: #edf5ff;
+    --color-danger: #b34343;
+    --color-danger-soft: #fbeded;
+    --color-overlay: #10234766;
+    --color-shadow: #163b8010;
+    --color-illustration: #d6e6ff;
+    --color-illustration-dark: #88ace5;
+}
+
+.primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+.primary:hover {
+    background: var(--color-primary-hover);
+}
+.secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.danger {
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+}
+.success {
+    color: var(--color-success);
+    background: var(--color-success-soft);
+}
+.warning,
+.amber-tone {
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
+}
+.blue-tone {
+    color: var(--color-info);
+    background: var(--color-info-soft);
+}
+.positive {
+    color: var(--color-success);
+}
+.muted {
+    color: var(--color-muted);
+}
+
+/* Dark mode overrides semantic tokens; print output keeps the light palette. */
+@media screen {
+    :root[data-theme='dark'] {
+        color-scheme: dark;
+        --color-primary: #92baff;
+        --color-primary-hover: #b3cfff;
+        --color-on-primary: #101f3e;
+        --color-primary-deep: #19376c;
+        --color-primary-soft: #20365c;
+        --color-primary-light: #b8d4ff;
+        --color-background: #121418;
+        --color-section: #20365c;
+        --color-surface: #1b1e24;
+        --color-text: #e0e4eb;
+        --color-heading: #f5f6f8;
+        --color-muted: #b4bdca;
+        --color-border: #363d48;
+        --color-success: #99d9b1;
+        --color-success-soft: #223b2a;
+        --color-warning: #edc675;
+        --color-warning-soft: #3b3220;
+        --color-info: #accdff;
+        --color-info-soft: #233955;
+        --color-danger: #f49c9c;
+        --color-danger-soft: #422b2d;
+        --color-on-danger: #321414;
+        --color-overlay: #00000099;
+        --color-shadow: #00000050;
+    }
+}

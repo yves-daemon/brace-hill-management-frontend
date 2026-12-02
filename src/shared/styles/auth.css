@@ -1,0 +1,132 @@
+/* Public/auth layouts share the semantic palette in theme.css. */
+.auth-shell {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 32px 20px;
+    background: var(--color-surface);
+}
+.auth-main {
+    width: min(100%, 420px);
+    margin: 0;
+}
+.auth-crest {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+    object-fit: contain;
+}
+.auth-card :is(h1, .eyebrow, .auth-intro) {
+    text-align: center;
+}
+
+.auth-card h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-top: 12px;
+}
+.auth-intro {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 15px 0 28px;
+}
+.auth-form {
+    display: grid;
+    gap: 18px;
+}
+.auth-field {
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.auth-field > input {
+    min-height: 46px;
+    width: 100%;
+}
+.password-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+.password-field input {
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+}
+.auth-forgot {
+    justify-self: end;
+    color: var(--color-primary);
+    font-size: 11px;
+}
+.auth-submit {
+    min-height: 46px;
+    width: 100%;
+    font-size: 12px;
+}
+.auth-bottom {
+    margin-top: 25px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--color-muted);
+}
+.auth-bottom a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.auth-demo-note {
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.8;
+}
+.auth-demo-note i {
+    margin-right: 4px;
+}
+.demo-login {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+.demo-login > span {
+    color: var(--color-muted);
+    font-size: 11px;
+}
+.demo-login > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+}
+.demo-login small {
+    font-size: 10px;
+}
+.auth-success-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+.auth-demo-panel {
+    padding: 23px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    margin: 22px 0;
+}
+.auth-demo-panel p {
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 10px 0 20px;
+}

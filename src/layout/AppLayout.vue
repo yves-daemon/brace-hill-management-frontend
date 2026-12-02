@@ -3,6 +3,7 @@
     import { useRoute, useRouter } from 'vue-router';
     import { announce, school } from '@/shared/model/school';
     import { auth } from '@/features/auth/model/auth';
+    import PortalTour from '@/features/onboarding/PortalTour.vue';
     import AppSidebar from './AppSidebar.vue';
     import AppTopbar from './AppTopbar.vue';
     import AppFooter from './AppFooter.vue';
@@ -10,6 +11,11 @@
     const route = useRoute();
     const router = useRouter();
     const mobileOpen = ref(false);
+    const tourOpen = ref(false);
+    const tourKey = () => {
+        const user = auth.user.value;
+        return user?.email ? `brace-hill-portal-tour-v1:${user.email.toLowerCase()}` : '';
+    };
     const sidebar = ref(null);
     const topbar = ref(null);
     const media = window.matchMedia('(max-width: 1024px)');
@@ -66,7 +72,26 @@
     onMounted(() => {
         media.addEventListener('change', onResize);
         document.addEventListener('keydown', onKey);
+        const key = tourKey();
+        if (key) {
+            try {
+                tourOpen.value = !localStorage.getItem(key);
+            } catch {
+                tourOpen.value = true;
+            }
+        }
     });
+    function closeTour() {
+        tourOpen.value = false;
+        const key = tourKey();
+        if (key) {
+            try {
+                localStorage.setItem(key, 'seen');
+            } catch {
+                // The tour remains available from the account menu.
+            }
+        }
+    }
     onBeforeUnmount(() => {
         media.removeEventListener('change', onResize);
         document.removeEventListener('keydown', onKey);
@@ -85,7 +110,7 @@
 </script>
 
 <template>
-    <div class="school-shell">
+    <div class="school-shell" :inert="tourOpen">
         <button
             v-if="isMobile && mobileOpen"
             class="sidebar-backdrop"
@@ -109,6 +134,7 @@
                 :mobile-open="mobileOpen"
                 @open="mobileOpen = true"
                 @logout="logout"
+                @tour="tourOpen = true"
             />
             <div
                 v-if="school.notice"
@@ -127,4 +153,5 @@
             <AppFooter />
         </div>
     </div>
+    <PortalTour v-if="tourOpen" :role="school.role" @close="closeTour" />
 </template>

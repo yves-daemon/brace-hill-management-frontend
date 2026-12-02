@@ -6,7 +6,7 @@
     import ThemeToggle from '@/shared/ui/ThemeToggle.vue';
 
     defineProps({ mobileOpen: Boolean });
-    const emit = defineEmits(['open', 'logout']);
+    const emit = defineEmits(['open', 'logout', 'tour']);
     const route = useRoute();
     const element = ref(null);
     defineExpose({ element });
@@ -32,7 +32,7 @@
         <div class="topbar-actions">
             <ThemeToggle />
             <!-- <NotificationBell /> -->
-            <UserMenu @logout="emit('logout')" />
+            <UserMenu @logout="emit('logout')" @tour="emit('tour')" />
         </div>
     </header>
 </template>

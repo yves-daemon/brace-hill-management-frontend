@@ -1,7 +1,7 @@
 <script setup>
     import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
     import { useRoute } from 'vue-router';
-    const emit = defineEmits(['logout']);
+    const emit = defineEmits(['logout', 'tour']);
     const route = useRoute();
     const open = ref(false);
     const root = ref(null);
@@ -91,6 +91,17 @@
                 <i class="pi pi-user" />
                 Profile Settings
             </RouterLink>
+            <button
+                role="menuitem"
+                class="user-menu-item"
+                @click="
+                    close(true);
+                    emit('tour');
+                "
+            >
+                <i class="pi pi-question-circle" />
+                Portal tour
+            </button>
             <button
                 role="menuitem"
                 class="user-menu-item"

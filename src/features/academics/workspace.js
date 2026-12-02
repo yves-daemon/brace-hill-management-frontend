@@ -1,5 +1,5 @@
 import { school, announce } from '@/shared/model/school';
-import { apiUrl } from '@/shared/api';
+import { apiFetch } from '@/shared/api';
 import { apiAuthEnabled } from '@/features/auth/model/auth';
 import { initializeAcademics } from './setup';
 import { loadAcademicSetup, saveAcademicSetup, setupKeys } from './setupApi';
@@ -39,9 +39,8 @@ function empty() {
 }
 
 async function request(method, body, resource = '') {
-    const response = await fetch(apiUrl(`academics${resource}`), {
+    const response = await apiFetch(`academics${resource}`, {
         method,
-        credentials: 'include',
         signal: AbortSignal.timeout(10000),
         ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     });

@@ -1,6 +1,6 @@
 <script setup>
     import { computed, onMounted, ref } from 'vue';
-    import { apiUrl } from '@/shared/api';
+    import { apiFetch } from '@/shared/api';
     import { school } from '@/shared/model/school';
     import { apiAuthEnabled } from '@/features/auth/model/auth';
     import { teacherClassNames } from '@/features/academics/classroomScope';
@@ -53,8 +53,7 @@
                 summary.value = demoSummary();
                 return;
             }
-            const response = await fetch(apiUrl('dashboard'), {
-                credentials: 'include',
+            const response = await apiFetch('dashboard', {
                 signal: AbortSignal.timeout(10000)
             });
             if (!response.ok) throw new Error();

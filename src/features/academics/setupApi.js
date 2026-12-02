@@ -1,4 +1,4 @@
-import { apiUrl } from '@/shared/api';
+import { apiFetch } from '@/shared/api';
 const resources = {
     academicTerms: { path: 'term-configurations', fields: ['name', 'start', 'end'], key: 'name' },
     subjectCatalog: {
@@ -21,9 +21,8 @@ export const setupKeys = [
 let gradeIds = new Map();
 
 async function request(path, method = 'GET', body) {
-    const response = await fetch(apiUrl(path), {
+    const response = await apiFetch(path, {
         method,
-        credentials: 'include',
         cache: 'no-store',
         signal: AbortSignal.timeout(10000),
         ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })

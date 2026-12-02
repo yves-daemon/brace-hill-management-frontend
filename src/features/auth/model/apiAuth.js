@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
 import { school } from '@/shared/model/school';
-import { apiUrl } from '@/shared/api';
+import { apiFetch, getSessionToken, setSessionToken } from '@/shared/api';
 
 const user = ref(null);
 let restoration;
@@ -16,9 +16,8 @@ function setUser(account) {
 async function request(path, { method = 'GET', body } = {}) {
     let response;
     try {
-        response = await fetch(apiUrl(`auth${path}`), {
+        response = await apiFetch(`auth${path}`, {
             method,
-            credentials: 'include',
             signal: AbortSignal.timeout(8000),
             ...(method !== 'GET' && {
                 headers: { 'Content-Type': 'application/json' },
@@ -44,11 +43,15 @@ export const apiAuth = {
     user: computed(() => user.value),
     isAuthenticated: computed(() => Boolean(user.value)),
     async restore() {
+        if (!getSessionToken()) {
+            setUser(null);
+            return;
+        }
         restoration ||= request('/me')
             .then(({ user: account }) => setUser(account))
             .catch((error) => {
                 setUser(null);
-                if (error.status !== 401) return false;
+                if (error.status === 401) setSessionToken(null);
             })
             .finally(() => {
                 restoration = undefined;
@@ -56,22 +59,25 @@ export const apiAuth = {
         await restoration;
     },
     async login(email, password) {
-        const { user: account } = await request('/login', {
+        const { user: account, token } = await request('/login', {
             method: 'POST',
             body: { email, password }
         });
+        setSessionToken(token);
         setUser(account);
     },
     async logout() {
         await request('/logout', { method: 'POST' });
+        setSessionToken(null);
         setUser(null);
         school.notice = '';
     },
     async changePassword(password) {
-        const { user: account } = await request('/change-password', {
+        const { user: account, token } = await request('/change-password', {
             method: 'POST',
             body: { password }
         });
+        setSessionToken(token);
         setUser(account);
     },
     profile() {
